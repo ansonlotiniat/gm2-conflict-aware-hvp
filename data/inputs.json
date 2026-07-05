@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "created": "2026-07-04",
+    "description": "Verified inputs for conflict-aware Bayesian combination of hadronic vacuum polarization inputs to muon g-2. All values cross-checked against extracted PDF text in sources/.",
+    "units": {"pipi_layers": "1e-10", "amu_constants": "1e-11"}
+  },
+  "dataset_W": {
+    "description": "a_mu^{pipi,LO} in 0.6 < sqrt(s) < 0.88 GeV",
+    "source": "CMD-3, Phys. Rev. D 109, 112002 (2024), arXiv:2302.08834, Table 4",
+    "measurements": [
+      {"name": "CMD-2",  "value": 366.5, "error": 3.4},
+      {"name": "SND06",  "value": 364.7, "error": 4.9},
+      {"name": "KLOE",   "value": 360.6, "error": 2.1},
+      {"name": "BABAR",  "value": 370.1, "error": 2.7},
+      {"name": "BESIII", "value": 361.8, "error": 3.6},
+      {"name": "CLEO",   "value": 370.0, "error": 6.2},
+      {"name": "SND2k",  "value": 366.7, "error": 3.2},
+      {"name": "CMD-3",  "value": 379.3, "error": 3.0}
+    ],
+    "excluded": [{"name": "before-CMD2 combination", "value": 368.8, "error": 10.3, "reason": "historical combination, not independent"}]
+  },
+  "dataset_F": {
+    "description": "a_mu^{HVP,LO}[pipi, <= 1.8 GeV] per experiment, three methodologies",
+    "source": "WP25 arXiv:2505.21476, Table 5",
+    "baseline_column": "KNTW",
+    "measurements": [
+      {"name": "SND06",  "coverage": 0.938, "CHKLS": [508.2, 7.3], "DHMZ": [505.3, 6.7], "KNTW": [506.2, 6.8]},
+      {"name": "CMD-2",  "coverage": 0.886, "CHKLS": [506.2, 5.0], "DHMZ": [508.1, 3.9], "KNTW": [508.4, 3.7]},
+      {"name": "BABAR",  "coverage": 0.999, "CHKLS": [512.2, 3.7], "DHMZ": [514.1, 3.8], "KNTW": [514.4, 3.8]},
+      {"name": "KLOE",   "coverage": 0.972, "CHKLS": [501.3, 2.6], "DHMZ": [504.5, 5.2], "KNTW": [504.5, 5.1]},
+      {"name": "BESIII", "coverage": 0.728, "CHKLS": [500.8, 5.2], "DHMZ": [505.9, 3.7], "KNTW": [502.6, 3.8]},
+      {"name": "SND20",  "coverage": 0.803, "CHKLS": [505.5, 5.9], "DHMZ": [509.6, 3.6], "KNTW": [508.3, 4.2]},
+      {"name": "CMD-3",  "coverage": 0.989, "CHKLS": [524.1, 1.3], "DHMZ": [525.9, 4.2], "KNTW": [526.0, 4.1]}
+    ],
+    "tau": {"name": "tau (Belle+CLEO+ALEPH+OPAL)", "value": 517.2, "error": 5.8,
+            "note": "WP25 Eq. 2.22: 517.2(2.8)_exp(5.1)_th; scenario input, not baseline"}
+  },
+  "lattice": {
+    "window_W": {
+      "description": "intermediate window a_mu^W (QCD+QED), WP25 Table 9",
+      "wp25_average": [236.26, 0.47],
+      "measurements": [
+        {"name": "FHM-24",         "value": 236.45, "error": 0.85, "in_wp25_avg": true},
+        {"name": "BMW/DMZ-24",     "value": 235.94, "error": 0.69, "in_wp25_avg": false, "note": "unpublished at WP25; since published (Nature); supersedes BMW-20"},
+        {"name": "RBC/UKQCD-23",   "value": 235.56, "error": 0.82, "in_wp25_avg": true},
+        {"name": "ETM-22",         "value": 236.30, "error": 1.34, "in_wp25_avg": true},
+        {"name": "Mainz/CLS-22",   "value": 237.30, "error": 1.45, "in_wp25_avg": true},
+        {"name": "BMW-20",         "value": 236.70, "error": 1.36, "in_wp25_avg": true}
+      ]
+    },
+    "full_HVP": {
+      "wp25_average": [713.2, 6.1],
+      "wp25_average_source": "WP25 Eq. 3.37 (window-sum construction, Avg. 1)",
+      "individual_totals": [
+        {"name": "BMW-20",       "value": 707.2, "error": 5.5,  "source": "WP25 Table 17 corrected"},
+        {"name": "Mainz/CLS-24", "value": 724.5, "error": 7.1,  "source": "WP25 Table 17 (uncorrected kept per WP25)"},
+        {"name": "RBC/UKQCD-24", "value": 729.4, "error": 13.0, "source": "WP25 Table 17 corrected"},
+        {"name": "BMW/DMZ-24",   "value": 715.1, "error": 3.4,  "source": "published value: Boccaletti et al., Nature 653, 373 (2026), arXiv:2407.10913v2: 715.1(2.5)_stat(2.3)_syst[3.4]_total; supersedes v1 preprint 714.1(3.3); hybrid: lattice + data-driven long tail; excluded from WP25 averages (then-unpublished)"}
+      ],
+      "correlation_caveat": "Mainz/CLS-24 and RBC/UKQCD-24 share similar FV-correction models (WP25 Sec 3.6.2)"
+    }
+  },
+  "constants_1e-11": {
+    "a_mu_exp": [116592071.5, 14.5],
+    "a_mu_exp_source": "WP25 Eq. 9.5, world average after final FNAL E989 (June 2025)",
+    "wp25_sm_total": [116592033.0, 62.0],
+    "wp25_delta": [38.0, 63.0],
+    "C_non_HVPLO": [116584901.5, 9.996],
+    "C_components": {"QED": [116584718.8, 0.2], "EW": [154.4, 0.4], "HLbL_ph_lat_NLO": [115.5, 9.9], "HVP_NLO": [-99.6, 1.3], "HVP_NNLO": [12.4, 0.1]},
+    "C_check": "C + 7132(61) = 116592033.5(61.8) matches WP25 total 116592033(62)"
+  },
+  "translation_1e-10": {
+    "non2pi_offset": [187.3, 2.2],
+    "source": "WP25 Sec. 2 (from WP20): a_mu^{HVP,LO} = a_mu[pipi,<=1.8GeV] + 187.3(2.2); verified via tau: 517.2+187.3=704.5(6.2)"
+  }
+}
